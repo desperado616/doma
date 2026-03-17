@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Проекты домов ДомСтрой - 7 реализованных проектов от 120 до 420 м². Современные, классические и премиальные дома под ключ.">
+    <meta name="keywords" content="проекты домов, готовые проекты, дома под ключ, Челябинск">
+    <title>Проекты — ДомСтрой</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C3E50',
+                        secondary: '#34495E',
+                        accent: '#5D6D7E',
+                        wood: '#8B7355',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Montserrat', sans-serif; }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #8B7355; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .card-hover { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; }
+        .card-hover:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); }
+        .filter-btn { transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .filter-btn.active { background: linear-gradient(135deg, #8B7355 0%, #6B5845 100%); color: white; box-shadow: 0 4px 15px rgba(139, 115, 85, 0.4); }
+        .filter-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .shine-effect { position: relative; overflow: hidden; }
+        .shine-effect::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s; }
+        .shine-effect:hover::before { left: 100%; }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #8B7355; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6B5845; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation (same as index.html) -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-primary">
+                    <a href="index.html"><span class="text-wood">Дом</span>Строй</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-primary font-medium">Главная</a>
+                    <a href="projects.html" class="nav-link text-primary font-medium">Проекты</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-primary font-medium">О компании</a>
+                    <a href="contacts.html" class="nav-link text-gray-600 hover:text-primary font-medium">Контакты</a>
+                </div>
+                <div class="hidden md:block">
+                    <a href="tel:+71234567890" class="text-primary font-semibold text-lg hover:text-wood transition">+7 123 456-78-90</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="index.html" class="block py-2 text-gray-600">Главная</a>
+                <a href="projects.html" class="block py-2 text-primary font-medium">Проекты</a>
+                <a href="about.html" class="block py-2 text-gray-600">О компании</a>
+                <a href="contacts.html" class="block py-2 text-gray-600">Контакты</a>
+                <a href="tel:+71234567890" class="block py-2 text-primary font-semibold">+7 123 456-78-90</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-primary via-secondary to-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h1 class="text-5xl font-bold mb-4 drop-shadow-lg">Наши проекты</h1>
+            <p class="text-xl text-white/90">Более 200 реализованных домов премиум-класса</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-8 bg-white/95 backdrop-blur-md sticky top-16 z-40 shadow-lg border-b border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="filter-btn active px-6 py-3 rounded-xl border border-gray-200 font-medium" data-filter="all">Все проекты</button>
+                <button class="filter-btn px-6 py-3 rounded-xl border border-gray-200 font-medium" data-filter="small">До 150 м²</button>
+                <button class="filter-btn px-6 py-3 rounded-xl border border-gray-200 font-medium" data-filter="medium">150-250 м²</button>
+                <button class="filter-btn px-6 py-3 rounded-xl border border-gray-200 font-medium" data-filter="large">Более 250 м²</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="small">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/1.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Уютный"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            120 м² • 4 месяца • от 8 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Компактный одноэтажный дом для небольшой семьи. 2 спальни, просторная гостиная, современная кухня. Идеален для загородного отдыха.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">2 спальни</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">1 этаж</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Терраса</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="medium">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/2.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Скандинавия"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            180 м² • 6 месяцев • от 13 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Современный дом в скандинавском стиле с панорамными окнами. Минималистичный дизайн, натуральные материалы, много света и воздуха.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">3 спальни</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">2 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Панорамные окна</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="medium">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/3.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Семейный"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            200 м² • 7 месяцев • от 15 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Просторный двухэтажный дом для большой семьи. 4 спальни, кабинет, игровая комната. Большая терраса с зоной барбекю.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">4 спальни</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">2 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Барбекю</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="large">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/4.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Классика"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            250 м² • 8 месяцев • от 19 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Элегантный дом в классическом стиле с колоннами и балконами. Высокие потолки, мраморные лестницы, изысканная отделка.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">5 спален</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">2 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Балконы</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="large">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/5.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Модерн"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            300 м² • 10 месяцев • от 23 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Минималистичный дом с плоской крышей и большими окнами. Открытая планировка, умный дом, энергоэффективные технологии.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">4 спальни</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">2 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Умный дом</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="large">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/6.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Премиум"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            350 м² • 12 месяцев • от 28 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Роскошный дом премиум-класса с бассейном и сауной. Винный погреб, домашний кинотеатр, гараж на 3 машины. Эксклюзивная отделка.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">6 спален</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">3 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Бассейн</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-lg card-hover" data-category="large">
+                    <div class="h-72 bg-cover bg-center" style="background-image: url('accets/7.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-primary mb-2">Дом "Резиденция"</h3>
+                        <p class="text-gray-600 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            420 м² • 14 месяцев • от 35 млн ₽
+                        </p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Величественная резиденция с панорамным видом. Мастер-спальня с гардеробной, спа-зона, тренажерный зал. Ландшафтный дизайн участка.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">7 спален</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">3 этажа</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Спа-зона</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+    <footer class="bg-gradient-to-br from-primary to-secondary text-white py-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4"><span class="text-wood">Дом</span>Строй</h3>
+                    <p class="text-gray-300 leading-relaxed">Строительство премиальных загородных домов под ключ с 2010 года.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Навигация</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-wood transition">Главная</a></li>
+                        <li><a href="projects.html" class="text-gray-300 hover:text-wood transition">Проекты</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-wood transition">О компании</a></li>
+                        <li><a href="contacts.html" class="text-gray-300 hover:text-wood transition">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>+7 123 456-78-90</li>
+                        <li>info@domstroy.ru</li>
+                        <li>Челябинск, ул. Строителей, 15</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Режим работы</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Пн-Пт: 9:00 - 19:00</li>
+                        <li>Сб: 10:00 - 16:00</li>
+                        <li>Вс: выходной</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-600/50 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 ДомСтрой. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

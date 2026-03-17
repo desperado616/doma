@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги и цены — ДомСтрой</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C3E50',
+                        wood: '#8B7355',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Montserrat', sans-serif; }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #8B7355; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-primary">
+                    <a href="index.html"><span class="text-wood">Дом</span>Строй</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-primary font-medium">Главная</a>
+                    <a href="projects.html" class="nav-link text-gray-600 hover:text-primary font-medium">Проекты</a>
+                    <a href="services.html" class="nav-link text-primary font-medium">Услуги</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-primary font-medium">О компании</a>
+                    <a href="contacts.html" class="nav-link text-gray-600 hover:text-primary font-medium">Контакты</a>
+                </div>
+                <div class="hidden md:block">
+                    <a href="tel:+74951234567" class="text-primary font-semibold text-lg">+7 (495) 123-45-67</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">Наши услуги</h1>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Полный спектр строительных работ от проектирования до сдачи объекта</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Строительство домов</h3>
+                    <p class="text-gray-600 mb-6">Возведение домов под ключ из различных материалов</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 25 000 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Проектирование</li>
+                        <li>✓ Фундамент</li>
+                        <li>✓ Стены и кровля</li>
+                        <li>✓ Отделка</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Реконструкция</h3>
+                    <p class="text-gray-600 mb-6">Модернизация и перепланировка существующих зданий</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 15 000 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Демонтаж</li>
+                        <li>✓ Перепланировка</li>
+                        <li>✓ Усиление конструкций</li>
+                        <li>✓ Новая отделка</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Ремонт и отделка</h3>
+                    <p class="text-gray-600 mb-6">Внутренняя и внешняя отделка любой сложности</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 8 000 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Черновая отделка</li>
+                        <li>✓ Чистовая отделка</li>
+                        <li>✓ Фасадные работы</li>
+                        <li>✓ Дизайн интерьера</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Кровельные работы</h3>
+                    <p class="text-gray-600 mb-6">Монтаж и ремонт кровли любого типа</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 1 200 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Металлочерепица</li>
+                        <li>✓ Мягкая кровля</li>
+                        <li>✓ Профнастил</li>
+                        <li>✓ Натуральная черепица</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Фундаментные работы</h3>
+                    <p class="text-gray-600 mb-6">Устройство надежного основания для вашего дома</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 5 000 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Ленточный фундамент</li>
+                        <li>✓ Плитный фундамент</li>
+                        <li>✓ Свайный фундамент</li>
+                        <li>✓ Гидроизоляция</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Инженерные системы</h3>
+                    <p class="text-gray-600 mb-6">Монтаж всех коммуникаций под ключ</p>
+                    <p class="text-3xl font-bold text-wood mb-2">от 3 500 ₽/м²</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>✓ Отопление</li>
+                        <li>✓ Водоснабжение</li>
+                        <li>✓ Канализация</li>
+                        <li>✓ Электрика</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-wood text-white rounded-lg p-12 text-center">
+                <h2 class="text-3xl font-bold mb-4">Нужна консультация?</h2>
+                <p class="text-xl mb-8">Свяжитесь с нами для расчета стоимости вашего проекта</p>
+                <a href="contacts.html" class="inline-block bg-white text-wood px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition">Связаться с нами</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4"><span class="text-wood">Дом</span>Строй</h3>
+                    <p class="text-gray-300">Строительство домов и коттеджей под ключ с 2010 года</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Контакты</h4>
+                    <p class="text-gray-300">Телефон: +7 (495) 123-45-67</p>
+                    <p class="text-gray-300">Email: info@domstroy.ru</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Навигация</h4>
+                    <div class="space-y-2">
+                        <a href="index.html" class="block text-gray-300 hover:text-wood transition">Главная</a>
+                        <a href="projects.html" class="block text-gray-300 hover:text-wood transition">Проекты</a>
+                        <a href="services.html" class="block text-gray-300 hover:text-wood transition">Услуги</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ДомСтрой. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
